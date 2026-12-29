@@ -41,6 +41,17 @@ type User = {
     password : string,
     role? : 'admin' | 'buyer'; //optional property ?
 };
-const user : User = { id : 1, username : 'Nidhi', password : '123@abc'}
+const user : User = { id : 1, username : 'Nidhi', password : '123@abc', role : 'admin'}
 //user.id = 2; Cannot assign to 'id' because it is a read-only property.
 console.log(user.role?.toUpperCase());//print undefined 
+//Intersection types
+type Timestamp = { createdAt : Date , updatedAt : Date}
+type products = { name : string , price : number}
+type ProductRecord = Timestamp & products;
+const Product : ProductRecord = {
+    name : 'Backpack',
+    price : 400,
+    createdAt : new Date(),
+    updatedAt : new Date()
+}
+console.log(Product);
