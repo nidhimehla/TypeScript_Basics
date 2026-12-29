@@ -12,3 +12,24 @@ function greet (user : User) : void {
 }
 const tester: User = { name : 'Nidhi' , age :33 , isAdmin:true }
 greet(tester);
+// A Type can contain an interface using intersection &.
+// An Interface can extend a type.
+// An interface cannot extend a union type directly.
+//An interface extend another interface but classes implements interface.
+
+interface LoginData {
+    username : string;
+    password : string;
+    rememberme? : boolean;
+}
+
+interface AdminLoginData extends LoginData {
+    otp : string;
+}
+
+const admin : AdminLoginData = { username : 'nmehla',password : '123@123', rememberme : true , otp : '2222'}
+
+function login(data : AdminLoginData): void {
+    console.log(`Logging in ${data.otp}`)
+}
+login(admin)
